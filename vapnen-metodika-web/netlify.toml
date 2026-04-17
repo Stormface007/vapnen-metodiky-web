@@ -1,0 +1,14 @@
+# Statický web — po propojení s GitHubem Netlify nasadí obsah složky public/.
+# V Netlify: Site settings → Build & deploy → Build settings
+#   Build command: (prázdné)
+#   Publish directory: public
+
+[build]
+  publish = "public"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

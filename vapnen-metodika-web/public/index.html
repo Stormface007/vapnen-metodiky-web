@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Metodika — výpočet dávek vápence podle polí (KVK)</title>
+    <!-- Úpravy textu: editujte tento soubor v public/index.html a pushněte do GitHubu. Netlify nasadí automaticky. -->
+    <style>
+      :root {
+        --bg: #f0f2f5;
+        --card: #fff;
+        --text: #111827;
+        --muted: #6b7280;
+        --accent: #047857;
+        --border: #e5e7eb;
+        --code: #f9fafb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        font-size: 16px;
+        padding: 24px 16px 48px;
+      }
+      .wrap {
+        max-width: 44rem;
+        margin: 0 auto;
+      }
+      header {
+        margin-bottom: 28px;
+      }
+      h1 {
+        font-size: 1.65rem;
+        font-weight: 700;
+        margin: 0 0 10px;
+        line-height: 1.25;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 0;
+        max-width: 38rem;
+      }
+      .repo {
+        margin-top: 14px;
+        font-size: 0.9rem;
+      }
+      .repo a {
+        color: var(--accent);
+        word-break: break-all;
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 22px 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin: 0 0 12px;
+        color: var(--text);
+      }
+      h3 {
+        font-size: 0.95rem;
+        margin: 18px 0 8px;
+        color: #374151;
+      }
+      p,
+      ul,
+      ol {
+        margin: 0 0 12px;
+      }
+      ul,
+      ol {
+        padding-left: 1.25rem;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      .todo {
+        background: #fffbeb;
+        border: 1px solid #fcd34d;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 0.9rem;
+        color: #92400e;
+      }
+      pre,
+      .formula {
+        background: var(--code);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 0.85rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      }
+      footer {
+        margin-top: 28px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Výpočet dávek vápence na jednotlivá pole — metodika pro vývoj</h1>
+        <p class="lead">
+          Tento dokument popisuje podnikový postup od vstupních dat k doporučené dávce vápence ve vztahu k produktům a logistice
+          KVK. Slouží jako zadání pro implementaci (např. v aplikaci nebo v integraci s daty polí).
+        </p>
+        <p class="repo">
+          Zdrojový kód: po založení repozitáře na GitHubu sem vložte jeden odkaz na veřejný repozitář (stránka je jen
+          soubor <code>public/index.html</code>).
+        </p>
+      </header>
+
+      <section>
+        <h2>1. Kontext a zdroj pravdy</h2>
+        <p>
+          Obchodní a agronomická logika vychází z pracovního sešitu
+          <strong>Družstvo_vysočina_Výpočet vápnění ve vztahu ke KVK</strong> (formát .xlsm). Excel je referenční model: cílem
+          softwaru je reprodukovatelně provést stejné kroky a výstupy.
+        </p>
+        <ul>
+          <li>Co je ve Excelu jako list / pojmenované oblasti / makra — zmapovat 1:1 do datového modelu a kódu.</li>
+          <li>Každý krok níže doplnit konkrétními buňkami, vzorci a případy okrajů (po doplnění z vašeho souboru).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Vstupy (minimum)</h2>
+        <ol>
+          <li>Identifikace pole (ID nebo název), výměra, případně geometrie pro vzdálenosti.</li>
+          <li>Půdní / agronomické ukazatele potřebné pro výpočet dávky (dle vašeho sešitu — např. pH, typ půdy, obsah Ca/Mg, plán plodiny).</li>
+          <li>Katalog produktů KVK relevantních pro vápnění (CaO, MgO, forma, jednotka, dostupnost ze skladů).</li>
+          <li>Ceny nákupu a pravidla dopravy / kilometrovník (pokud ovlivňují doporučení produktu nebo dávku).</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. Postup výpočtu (k doplnění z Excelu)</h2>
+        <p>Zde postupně doplňte přesnou sekvenci, jak ji máte v sešitu — programátor z toho odvodí funkce a testy.</p>
+        <h3>3.1 Krok A</h3>
+        <p class="formula">[Popište: např. normalizace vstupů, převody jednotek, výběr tabulky podle typu půdy…]</p>
+        <h3>3.2 Krok B — výpočet dávky vápence</h3>
+        <p class="formula">[Vložte ekvivalenty vzorců z Excelu nebo odkaz na list + sloupce.]</p>
+        <h3>3.3 Krok C — vazba na KVK</h3>
+        <p>
+          Jak se z čistě agronomické dávky dostanete k doporučenému produktu / dodávce (Kunčice, Vrchlabí, smíšené zdroje atd.).
+        </p>
+        <h3>3.4 Výstup</h3>
+        <ul>
+          <li>Doporučená dávka na ha (a celkem pro pole).</li>
+          <li>Produkt a zdůvodnění (text pro uživatele).</li>
+          <li>Varování / limity (např. neslučitelné kombinace, chybějící vstup).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Požadavky na implementaci</h2>
+        <ul>
+          <li>Výpočet musí být deterministický: stejné vstupy → stejný výstup jako referenční Excel (s tolerancí jen tam, kde je numericky nutné — zdůvodnit).</li>
+          <li>Verzovat pravidla (např. JSON nebo migrace DB), aby šlo sledovat změnu oproti sešitu z roku X.</li>
+          <li>Unit testy proti sadě referenčních polí s očekávanými výsledky exportovanými z Excelu.</li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="todo">
+          <strong>Úkol pro autora obsahu:</strong> projděte sekci 3 a nahraďte zástupné texty konkrétními kroky a vzorci z
+          <em>Družstvo_vysočina_Výpočet vápnění ve vztahu ke KVK.xlsm</em>. Po každém pushi na GitHub se stránka na Netlify sama
+          aktualizuje (pokud je site propojený s repozitářem).
+        </div>
+      </section>
+
+      <footer>
+        Projekt je čistě statický: žádný build krok není nutný. Publish directory v Netlify: <code>public</code>.
+      </footer>
+    </div>
+  </body>
+</html>
